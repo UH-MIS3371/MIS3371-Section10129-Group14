@@ -68,7 +68,7 @@ Field names follow the [data dictionary](../../docs/03-system-design/data-dictio
 | Environment variable | `TABLE_NAME = MarketStreetTrades` |
 | API Gateway | `MarketStreet-API` (`59w9sz4rrl`), routes `POST /api/trades` and `GET /api/trades/{transactionId}`, both using the same Lambda integration (payload 2.0) |
 | Lambda permission | API Gateway may invoke the Lambda for `/api/trades` and `/api/trades/*` |
-| CORS (API Gateway) | Origin `https://main.dpq307ec2nc5x.amplifyapp.com`, methods `GET, POST`, header `content-type` |
+| CORS (API Gateway) | Origin `https://main.d2kb3xv6llewil.amplifyapp.com`, methods `GET, POST`, header `content-type` |
 
 ## Deployment checklist
 

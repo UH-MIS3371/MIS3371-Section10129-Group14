@@ -151,7 +151,7 @@ The live site (`https://main.d2kb3xv6llewil.amplifyapp.com`) uses API `59w9sz4rr
 | Environment variables | `TABLE_NAME`, `ACCOUNTS_TABLE`, `GAMES_TABLE`, `USERS_TABLE`, `AUDIT_TABLE`, `LEARN_TABLE` |
 | Indexes | `MarketStreetTrades`: `userId-submittedAt-index`. `MarketStreetGames`: `ownerId-updatedAt-index`. |
 
-**The AWS Learner Lab must be running.** When the lab stops, the Lambda role stops working and every request fails with "Something went wrong". Starting the lab again fixes it. Nothing needs to be redeployed.
+**The AWS Learner Lab must be running.** When the lab stops, the Lambda role stops working and every request fails and the site shows "MarketStreet's server is not responding right now (the class AWS lab may be stopped)". Starting the lab again fixes it. Nothing needs to be redeployed.
 
 **Learn quiz** ([backend/learn.js](lambda/backend/learn.js)): `GET /api/learn/questions` (no answers), `POST /api/learn/start`, `POST /api/learn/answer`, `POST /api/learn/finish`. These routes are public (no sign-in). The server notes the start time, re-checks every answer and saves the run once in `MarketStreetLearn` (partition key `runId`, String; Lambda environment variable `LEARN_TABLE`).
 

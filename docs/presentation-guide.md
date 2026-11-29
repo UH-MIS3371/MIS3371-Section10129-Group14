@@ -33,7 +33,7 @@ The course says a slideshow alone does not count. Show each of these on the depl
 
 ## Before you record
 
-- [ ] Start the AWS Learner Lab and keep it running for the whole recording. When the lab is stopped, trades, Activity and the Learn quiz fail with "Something went wrong".
+- [ ] Start the AWS Learner Lab and keep it running for the whole recording. When the lab is stopped, trades, Activity and the Learn quiz fail with "the server is not responding (the class AWS lab may be stopped)".
 - [ ] Open the site in a private window and test sign-in with the account you will use.
 - [ ] Place one test trade to check that the backend answers.
 - [ ] Every member: camera on, face visible while speaking. A member whose face is not visible gets zero for their individual grade.
