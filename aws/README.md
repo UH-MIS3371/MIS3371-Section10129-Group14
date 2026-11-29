@@ -112,7 +112,7 @@ How a game stays trustworthy (see [backend/games.js](lambda/backend/games.js)):
 - Every save checks the game's `version`, so two requests at the same time can't overwrite each other.
 - If the save fails, the reply says nothing was saved; the details go to CloudWatch only.
 
-Tests: `cd aws/lambda && npm ci && npm test` runs every test file in `tests/` (94 tests in 9 files on Nov 27), including the game rules and the `/api/games` routes, against the in-memory DynamoDB from `local-server.js`.
+Tests: `cd aws/lambda && npm ci && npm test` runs every test file in `tests/` (97 tests in 9 files on Nov 29), including the game rules and the `/api/games` routes, against the in-memory DynamoDB from `local-server.js`.
 
 ## Sign-in and roles (Amazon Cognito)
 

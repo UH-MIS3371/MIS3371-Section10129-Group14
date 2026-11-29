@@ -210,10 +210,17 @@ async function postTrade(event, user) {
   const totalCents = quote.priceCents * trade.quantity;
   const holdings = { ...account.holdings };
   holdings[quote.symbol] = (holdings[quote.symbol] || 0) + (trade.tradeType === "Buy" ? trade.quantity : -trade.quantity);
-  const updated = {
+  let updated = {
     cashCents: account.cashCents + (trade.tradeType === "Buy" ? -totalCents : totalCents),
     holdings
   };
+  // The reply shows the account as saved. If another order committed between our read and our
+  // commit, the sum above would be wrong, so read the committed account again (best effort).
+  try {
+    updated = await getOrCreateAccount(db, process.env.ACCOUNTS_TABLE, user.userId, submittedAt);
+  } catch (e) {
+    console.log("Account re-read after save failed; using the computed balance:", e);
+  }
 
   // persisted: true is only sent after DynamoDB has confirmed the save
   return reply(200, {

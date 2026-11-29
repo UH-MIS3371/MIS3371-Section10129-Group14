@@ -50,37 +50,58 @@ async function commitTrade(db, { tradesTable, accountsTable, record, priceCents 
   if (isBuy) values[":minCash"] = totalCents;
   else values[":minShares"] = record.shareQuantity;
 
-  try {
-    await db.send(new TransactWriteCommand({
-      TransactItems: [
-        {
-          Put: {
-            TableName: tradesTable,
-            Item: record,
-            ConditionExpression: "attribute_not_exists(transactionId)"
-          }
-        },
-        {
-          Update: {
-            TableName: accountsTable,
-            Key: { userId: record.userId },
-            UpdateExpression: "SET cashCents = cashCents + :cashDelta, holdings.#symbol = if_not_exists(holdings.#symbol, :zero) + :qtyDelta, updatedAt = :now",
-            ConditionExpression: isBuy ? "cashCents >= :minCash" : "holdings.#symbol >= :minShares",
-            ExpressionAttributeNames: { "#symbol": record.stockSymbol },
-            ExpressionAttributeValues: values
-          }
+  const command = new TransactWriteCommand({
+    TransactItems: [
+      {
+        Put: {
+          TableName: tradesTable,
+          Item: record,
+          ConditionExpression: "attribute_not_exists(transactionId)"
         }
-      ]
-    }));
-    return "saved";
-  } catch (e) {
-    const reasons = e.CancellationReasons || [];
-    if (e.name === "TransactionCanceledException" && reasons[0] && reasons[0].Code === "ConditionalCheckFailed") return "duplicate";
-    if (e.name === "TransactionCanceledException" && reasons[1] && reasons[1].Code === "ConditionalCheckFailed") {
-      return "insufficient";
+      },
+      {
+        Update: {
+          TableName: accountsTable,
+          Key: { userId: record.userId },
+          UpdateExpression: "SET cashCents = cashCents + :cashDelta, holdings.#symbol = if_not_exists(holdings.#symbol, :zero) + :qtyDelta, updatedAt = :now",
+          ConditionExpression: isBuy ? "cashCents >= :minCash" : "holdings.#symbol >= :minShares",
+          ExpressionAttributeNames: { "#symbol": record.stockSymbol },
+          ExpressionAttributeValues: values
+        }
+      }
+    ]
+    });
+
+  // DynamoDB can cancel one of two transactions that touch the same account item at the same
+  // moment (TransactionConflict). Nothing was written, so it is safe to try again a few times.
+  // The conditions are checked again on every try, so the cash and shares rules still hold.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await db.send(command);
+      return "saved";
+    } catch (e) {
+      if (isConflict(e) && attempt < MAX_CONFLICT_RETRIES) {
+        await new Promise((resolve) => setTimeout(resolve, 25 * (attempt + 1)));
+        continue;
+      }
+      return outcomeOf(e);
     }
-    throw e;
   }
+}
+
+const MAX_CONFLICT_RETRIES = 3;
+
+function isConflict(e) {
+  if (e.name === "TransactionInProgressException" || e.name === "TransactionConflictException") return true;
+  return e.name === "TransactionCanceledException" && (e.CancellationReasons || []).some((r) => r && r.Code === "TransactionConflict");
+}
+
+// Turns a cancelled transaction into "duplicate" or "insufficient". Anything else is a real failure.
+function outcomeOf(e) {
+  const reasons = e.CancellationReasons || [];
+  if (e.name === "TransactionCanceledException" && reasons[0] && reasons[0].Code === "ConditionalCheckFailed") return "duplicate";
+  if (e.name === "TransactionCanceledException" && reasons[1] && reasons[1].Code === "ConditionalCheckFailed") return "insufficient";
+  throw e;
 }
 
 // What the browser is allowed to see about the account

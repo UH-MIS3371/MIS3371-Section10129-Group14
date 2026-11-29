@@ -216,6 +216,44 @@ test("a failed commit is recorded as a System rejection and answered with 500", 
   assert.strictEqual(both.body.transactionId, undefined);
 });
 
+const conflict = () => Object.assign(new Error("Transaction is ongoing for the item"), {
+  name: "TransactionCanceledException",
+  CancellationReasons: [{ Code: "TransactionConflict" }, { Code: "None" }]
+});
+
+test("a transaction conflict is retried and the order is saved once", async () => {
+  const P4 = { sub: "p-4", email: "four@example.com", iat: now() };
+  const start = await cash(P4);
+  let tries = 0;
+  fake.beforeCommit = async () => { if (++tries <= 2) throw conflict(); };
+  const res = await call("POST", "/api/trades", order({ quantity: 2 }), P4);
+  fake.beforeCommit = null;
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.body.persisted, true);
+  assert.strictEqual(tries, 3);
+  assert.strictEqual(await cash(P4), start - 2 * 18550);
+});
+
+test("a conflict that never clears ends as a System rejection after a few tries, with no cash change", async () => {
+  const P5 = { sub: "p-5", email: "five@example.com", iat: now() };
+  const start = await cash(P5);
+  let tries = 0;
+  fake.beforeCommit = async () => { tries++; throw conflict(); };
+  const res = await call("POST", "/api/trades", order(), P5);
+  fake.beforeCommit = null;
+  assert.strictEqual(res.status, 500);
+  assert.strictEqual(tries, 4);
+  assert.strictEqual(await cash(P5), start);
+});
+
+test("the cash and shares in the reply match the saved account", async () => {
+  const P6 = { sub: "p-6", email: "six@example.com", iat: now() };
+  const res = await call("POST", "/api/trades", order({ quantity: 3 }), P6);
+  assert.strictEqual(res.status, 200);
+  const saved = (await call("GET", "/api/account", undefined, P6)).body.account;
+  assert.deepStrictEqual(res.body.account, saved);
+});
+
 test("a retried requestId returns the first result and changes nothing (duplicate control)", async () => {
   const requestId = "11111111-2222-4333-8444-555555555555";
   const start = await cash(P3);

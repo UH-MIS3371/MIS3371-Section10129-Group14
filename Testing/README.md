@@ -15,7 +15,7 @@ Test plans, results and evidence for MarketStreet, oldest first. The newest mate
 
 ## Automated tests
 
-The backend has automated tests under `aws/lambda/tests/` (94 tests in 9 files on Nov 27). They run on every push through GitHub Actions ([`.github/workflows/test.yml`](../.github/workflows/test.yml)). To run them yourself:
+The backend has automated tests under `aws/lambda/tests/` (97 tests in 9 files on Nov 29). They run on every push through GitHub Actions ([`.github/workflows/test.yml`](../.github/workflows/test.yml)). To run them yourself:
 
 ```
 cd aws/lambda

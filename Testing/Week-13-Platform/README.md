@@ -22,7 +22,7 @@ The live site cannot fake an old price, so the two BR-6 cases are only in the un
 
 ## Automated tests
 
-Run from `aws/lambda`: `npm ci`, then `npm test`. This runs 94 tests in 9 files (on Nov 27) with an in-memory stand-in for DynamoDB:
+Run from `aws/lambda`: `npm ci`, then `npm test`. This runs 97 tests in 9 files (on Nov 29) with an in-memory stand-in for DynamoDB:
 
 | File | What it covers |
 |---|---|
@@ -53,7 +53,7 @@ These are the manual checks to run on the live site. A box is ticked only when s
 
 What exists today:
 
-- **Automated tests:** `npm test` in `aws/lambda` passed 94 of 94 tests on 2026-11-27 (a local run during the documentation review). GitHub Actions ([`.github/workflows/test.yml`](../../.github/workflows/test.yml)) runs the same tests on every push and pull request; see the repository's **Actions** tab for each run.
+- **Automated tests:** `npm test` in `aws/lambda` passed 97 of 97 tests on 2026-11-29 (a local run during the documentation review). GitHub Actions ([`.github/workflows/test.yml`](../../.github/workflows/test.yml)) runs the same tests on every push and pull request; see the repository's **Actions** tab for each run.
 - **Live checks:** the [Grader check page](https://main.d2kb3xv6llewil.amplifyapp.com/grader.html) submits real orders, looks them up by confirmation number, and runs the 24 automated matrix cases against the deployed backend. It needs a signed-in account and a running AWS Learner Lab.
 - **Test matrix results:** [Testing/Final-Milestone/](../Final-Milestone/README.md) has the 36-case matrix (Excel and PDF) with expected and actual results.
 

@@ -52,7 +52,7 @@ The team leader submits once on Canvas for the whole group and names every membe
 
 - Why does the backend validate again if the browser already did? *(Browser checks can be bypassed; the server is the trusted layer. "Browser helps, application decides, data remembers.")*
 - What is the difference between validation, a business rule and an internal control? *(Usable data / what the business requires / what makes the process trustworthy, such as permissions, audit log, duplicate prevention.)*
-- Two people click Buy at the same time with the same cash. What happens? *(The commit is a DynamoDB conditional write that re-checks cash; DynamoDB does not lock the row. The second order's condition fails, and it is recorded as Rejected.)*
+- Two people click Buy at the same time with the same cash. What happens? *(The commit is a DynamoDB conditional write that re-checks cash; DynamoDB does not lock the row. The second order's condition fails, so it is refused with "Insufficient cash." and saved as a Rejected record. If DynamoDB reports a transaction conflict instead, the server retries up to three times, and the conditions are checked again each time. We tested this with the in-memory stand-in, not with real parallel traffic.)*
 - What does API Gateway do that Lambda does not? *(Routing, CORS, token check, throttling; Lambda only runs code.)*
 - Why Lambda instead of EC2? *(See part E.)*
 - Where does the confirmation number come from, and why not the browser? *(Server-generated after validation; the browser cannot choose the official ID, status or timestamp.)*
