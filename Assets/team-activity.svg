@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="848" height="432" viewBox="0 0 848 432" role="img" aria-label="MarketStreet commits per team member per week">
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="432" viewBox="0 0 950 432" role="img" aria-label="MarketStreet commits per team member per week">
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
   .card { fill: #ffffff; stroke: #d0d7de; }
@@ -19,16 +19,16 @@
     .wk { fill: #6e7681; }
   }
 </style>
-<rect class="card" x="0.5" y="0.5" width="847" height="431" rx="12"/>
+<rect class="card" x="0.5" y="0.5" width="949" height="431" rx="12"/>
 <text x="24" y="38" font-size="22" font-weight="700">MarketStreet team activity</text>
-<text class="muted" x="24" y="60" font-size="13">6 contributors · 221 commits · Sep 10 – Nov 29, 2026 · 12 weeks, nothing hidden</text>
-<text class="muted" x="664" y="40" font-size="11">Fewer</text>
-<rect x="702" y="29" width="14" height="14" rx="3" class="empty"/>
-<rect x="720" y="29" width="14" height="14" rx="3" fill="#9be9a8"/>
-<rect x="738" y="29" width="14" height="14" rx="3" fill="#40c463"/>
-<rect x="756" y="29" width="14" height="14" rx="3" fill="#30a14e"/>
-<rect x="774" y="29" width="14" height="14" rx="3" fill="#216e39"/>
-<text class="muted" x="796" y="40" font-size="11">More</text>
+<text class="muted" x="24" y="60" font-size="13">6 contributors · 222 commits · Sep 10 – Dec 16, 2026 · 15 weeks, nothing hidden</text>
+<text class="muted" x="766" y="40" font-size="11">Fewer</text>
+<rect x="804" y="29" width="14" height="14" rx="3" class="empty"/>
+<rect x="822" y="29" width="14" height="14" rx="3" fill="#9be9a8"/>
+<rect x="840" y="29" width="14" height="14" rx="3" fill="#40c463"/>
+<rect x="858" y="29" width="14" height="14" rx="3" fill="#30a14e"/>
+<rect x="876" y="29" width="14" height="14" rx="3" fill="#216e39"/>
+<text class="muted" x="898" y="40" font-size="11">More</text>
 <text x="190" y="96" font-size="12" font-weight="600">Sep</text>
 <text class="wk" x="205.0" y="116" font-size="10" text-anchor="middle">7</text>
 <text class="wk" x="239.0" y="116" font-size="10" text-anchor="middle">14</text>
@@ -44,6 +44,10 @@
 <text class="wk" x="511.0" y="116" font-size="10" text-anchor="middle">9</text>
 <text class="wk" x="545.0" y="116" font-size="10" text-anchor="middle">16</text>
 <text class="wk" x="579.0" y="116" font-size="10" text-anchor="middle">23</text>
+<text class="wk" x="613.0" y="116" font-size="10" text-anchor="middle">30</text>
+<text x="632" y="96" font-size="12" font-weight="600">Dec</text>
+<text class="wk" x="647.0" y="116" font-size="10" text-anchor="middle">7</text>
+<text class="wk" x="681.0" y="116" font-size="10" text-anchor="middle">14</text>
 <text class="muted" x="178" y="116" font-size="10" text-anchor="end">week of</text>
 <text x="24" y="144" font-size="14" font-weight="600">Austin Nguyen</text>
 <rect x="190" y="128" width="30" height="24" rx="4" fill="#216e39"><title>Austin Nguyen, week of Sep 07: 20 commits</title></rect>
@@ -69,10 +73,14 @@
 <text class="num" x="545.0" y="144" font-size="12" text-anchor="middle">35</text>
 <rect x="564" y="128" width="30" height="24" rx="4" fill="#30a14e"><title>Austin Nguyen, week of Nov 23: 10 commits</title></rect>
 <text class="num" x="579.0" y="144" font-size="12" text-anchor="middle">10</text>
-<rect class="track" x="614" y="134" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="134" width="74.4" height="12" rx="6"/>
-<text x="744" y="145" font-size="13" font-weight="600">137</text>
-<text class="muted" x="778" y="145" font-size="11">62%</text>
+<rect class="empty" x="598" y="128" width="30" height="24" rx="4"><title>Austin Nguyen, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="128" width="30" height="24" rx="4"><title>Austin Nguyen, week of Dec 07: 0 commits</title></rect>
+<rect x="666" y="128" width="30" height="24" rx="4" fill="#9be9a8"><title>Austin Nguyen, week of Dec 14: 1 commit</title></rect>
+<text class="num light" x="681.0" y="144" font-size="12" text-anchor="middle">1</text>
+<rect class="track" x="716" y="134" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="134" width="74.6" height="12" rx="6"/>
+<text x="846" y="145" font-size="13" font-weight="600">138</text>
+<text class="muted" x="880" y="145" font-size="11">62%</text>
 <text x="24" y="178" font-size="14" font-weight="600">Sophia Musetti</text>
 <rect x="190" y="162" width="30" height="24" rx="4" fill="#40c463"><title>Sophia Musetti, week of Sep 07: 3 commits</title></rect>
 <text class="num" x="205.0" y="178" font-size="12" text-anchor="middle">3</text>
@@ -94,10 +102,13 @@
 <rect class="empty" x="496" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Nov 09: 0 commits</title></rect>
 <rect class="empty" x="530" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Nov 16: 0 commits</title></rect>
 <rect class="empty" x="564" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Nov 23: 0 commits</title></rect>
-<rect class="track" x="614" y="168" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="168" width="16.8" height="12" rx="6"/>
-<text x="744" y="179" font-size="13" font-weight="600">31</text>
-<text class="muted" x="778" y="179" font-size="11">14%</text>
+<rect class="empty" x="598" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Dec 07: 0 commits</title></rect>
+<rect class="empty" x="666" y="162" width="30" height="24" rx="4"><title>Sophia Musetti, week of Dec 14: 0 commits</title></rect>
+<rect class="track" x="716" y="168" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="168" width="16.8" height="12" rx="6"/>
+<text x="846" y="179" font-size="13" font-weight="600">31</text>
+<text class="muted" x="880" y="179" font-size="11">14%</text>
 <text x="24" y="212" font-size="14" font-weight="600">Agah Duzenli</text>
 <rect x="190" y="196" width="30" height="24" rx="4" fill="#9be9a8"><title>Agah Duzenli, week of Sep 07: 2 commits</title></rect>
 <text class="num light" x="205.0" y="212" font-size="12" text-anchor="middle">2</text>
@@ -119,10 +130,13 @@
 <rect x="530" y="196" width="30" height="24" rx="4" fill="#40c463"><title>Agah Duzenli, week of Nov 16: 4 commits</title></rect>
 <text class="num" x="545.0" y="212" font-size="12" text-anchor="middle">4</text>
 <rect class="empty" x="564" y="196" width="30" height="24" rx="4"><title>Agah Duzenli, week of Nov 23: 0 commits</title></rect>
-<rect class="track" x="614" y="202" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="202" width="11.9" height="12" rx="6"/>
-<text x="744" y="213" font-size="13" font-weight="600">22</text>
-<text class="muted" x="778" y="213" font-size="11">10%</text>
+<rect class="empty" x="598" y="196" width="30" height="24" rx="4"><title>Agah Duzenli, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="196" width="30" height="24" rx="4"><title>Agah Duzenli, week of Dec 07: 0 commits</title></rect>
+<rect class="empty" x="666" y="196" width="30" height="24" rx="4"><title>Agah Duzenli, week of Dec 14: 0 commits</title></rect>
+<rect class="track" x="716" y="202" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="202" width="11.9" height="12" rx="6"/>
+<text x="846" y="213" font-size="13" font-weight="600">22</text>
+<text class="muted" x="880" y="213" font-size="11">10%</text>
 <text x="24" y="246" font-size="14" font-weight="600">Benjamin Nguyen</text>
 <rect x="190" y="230" width="30" height="24" rx="4" fill="#40c463"><title>Benjamin Nguyen, week of Sep 07: 5 commits</title></rect>
 <text class="num" x="205.0" y="246" font-size="12" text-anchor="middle">5</text>
@@ -141,10 +155,13 @@
 <rect class="empty" x="496" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Nov 09: 0 commits</title></rect>
 <rect class="empty" x="530" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Nov 16: 0 commits</title></rect>
 <rect class="empty" x="564" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Nov 23: 0 commits</title></rect>
-<rect class="track" x="614" y="236" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="236" width="10.3" height="12" rx="6"/>
-<text x="744" y="247" font-size="13" font-weight="600">19</text>
-<text class="muted" x="778" y="247" font-size="11">9%</text>
+<rect class="empty" x="598" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Dec 07: 0 commits</title></rect>
+<rect class="empty" x="666" y="230" width="30" height="24" rx="4"><title>Benjamin Nguyen, week of Dec 14: 0 commits</title></rect>
+<rect class="track" x="716" y="236" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="236" width="10.3" height="12" rx="6"/>
+<text x="846" y="247" font-size="13" font-weight="600">19</text>
+<text class="muted" x="880" y="247" font-size="11">9%</text>
 <text x="24" y="280" font-size="14" font-weight="600">Arya Nair</text>
 <rect x="190" y="264" width="30" height="24" rx="4" fill="#9be9a8"><title>Arya Nair, week of Sep 07: 1 commit</title></rect>
 <text class="num light" x="205.0" y="280" font-size="12" text-anchor="middle">1</text>
@@ -162,10 +179,13 @@
 <rect class="empty" x="496" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Nov 09: 0 commits</title></rect>
 <rect class="empty" x="530" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Nov 16: 0 commits</title></rect>
 <rect class="empty" x="564" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Nov 23: 0 commits</title></rect>
-<rect class="track" x="614" y="270" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="270" width="6.0" height="12" rx="6"/>
-<text x="744" y="281" font-size="13" font-weight="600">11</text>
-<text class="muted" x="778" y="281" font-size="11">5%</text>
+<rect class="empty" x="598" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Dec 07: 0 commits</title></rect>
+<rect class="empty" x="666" y="264" width="30" height="24" rx="4"><title>Arya Nair, week of Dec 14: 0 commits</title></rect>
+<rect class="track" x="716" y="270" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="270" width="5.9" height="12" rx="6"/>
+<text x="846" y="281" font-size="13" font-weight="600">11</text>
+<text class="muted" x="880" y="281" font-size="11">5%</text>
 <text x="24" y="314" font-size="14" font-weight="600">Shayaan Dawra</text>
 <rect class="empty" x="190" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Sep 07: 0 commits</title></rect>
 <rect x="224" y="298" width="30" height="24" rx="4" fill="#9be9a8"><title>Shayaan Dawra, week of Sep 14: 1 commit</title></rect>
@@ -180,10 +200,13 @@
 <rect class="empty" x="496" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Nov 09: 0 commits</title></rect>
 <rect class="empty" x="530" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Nov 16: 0 commits</title></rect>
 <rect class="empty" x="564" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Nov 23: 0 commits</title></rect>
-<rect class="track" x="614" y="304" width="120" height="12" rx="6"/>
-<rect class="bar" x="614" y="304" width="4.0" height="12" rx="6"/>
-<text x="744" y="315" font-size="13" font-weight="600">1</text>
-<text class="muted" x="778" y="315" font-size="11">&lt;1%</text>
+<rect class="empty" x="598" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Nov 30: 0 commits</title></rect>
+<rect class="empty" x="632" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Dec 07: 0 commits</title></rect>
+<rect class="empty" x="666" y="298" width="30" height="24" rx="4"><title>Shayaan Dawra, week of Dec 14: 0 commits</title></rect>
+<rect class="track" x="716" y="304" width="120" height="12" rx="6"/>
+<rect class="bar" x="716" y="304" width="4.0" height="12" rx="6"/>
+<text x="846" y="315" font-size="13" font-weight="600">1</text>
+<text class="muted" x="880" y="315" font-size="11">&lt;1%</text>
 <text class="muted" x="24" y="376" font-size="12">Team total per week</text>
 <rect class="bar" x="190" y="361.9" width="30" height="34.1" rx="3"><title>Week of Sep 07: 31 commits</title></rect>
 <text class="muted" x="205.0" y="357.9" font-size="10" text-anchor="middle">31</text>
@@ -209,4 +232,8 @@
 <text class="muted" x="545.0" y="349.1" font-size="10" text-anchor="middle">39</text>
 <rect class="bar" x="564" y="385.0" width="30" height="11.0" rx="3"><title>Week of Nov 23: 10 commits</title></rect>
 <text class="muted" x="579.0" y="381.0" font-size="10" text-anchor="middle">10</text>
+<rect class="bar" x="598" y="396.0" width="30" height="1.0" rx="3"><title>Week of Nov 30: 0 commits</title></rect>
+<rect class="bar" x="632" y="396.0" width="30" height="1.0" rx="3"><title>Week of Dec 07: 0 commits</title></rect>
+<rect class="bar" x="666" y="394.9" width="30" height="1.1" rx="3"><title>Week of Dec 14: 1 commits</title></rect>
+<text class="muted" x="681.0" y="390.9" font-size="10" text-anchor="middle">1</text>
 </svg>
