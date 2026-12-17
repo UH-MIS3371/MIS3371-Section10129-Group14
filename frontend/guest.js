@@ -2,9 +2,10 @@
 // nothing sent to, or saved on, MarketStreet's servers. auth.js calls guestRespond() instead of fetch() while a
 // guest session is active. The guest's pretend account lives in sessionStorage and disappears when the tab closes.
 //
-// This mirrors the rules in aws/lambda/backend/trades.js, market-data.js and trace.js (same checks, same order,
-// same messages, same reply shapes). aws/lambda/tests/guest.test.js runs both on the same orders and fails if they
-// ever disagree. Scenario Mode and the admin console need a real account, so guests get a "sign in" answer for them.
+// This mirrors the rules in aws/lambda/backend/trades.js, market-data.js, trace.js and games.js (same checks, same
+// order, same messages, same reply shapes). aws/lambda/tests/guest.test.js runs both on the same requests and fails if
+// they ever disagree. Scenario Mode runs the shared game-core.js here too; a guest's games live in this tab only and
+// never reach the leaderboard. The admin console still needs a real account.
 (function () {
   "use strict";
 
@@ -13,7 +14,10 @@
   const NAME = /^[A-Za-z0-9 ]{3,20}$/;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const STATE_KEY = "marketstreet-guest-state";
-  const NEEDS_ACCOUNT = "Scenario Mode saves games to an account. Create a free account to play it.";
+  const GAME_ROUTE = /^\/games(?:\/([^/]+)(?:\/(orders|close|advance))?)?\/?$/;
+  const MAX_ORDERS = 1000;     // per game, same as the server
+  const RECENT_REQUESTS = 20;  // requestIds remembered per game, same as the server
+  const MAX_GAMES = 10;        // a guest keeps their newest games; older ones are dropped to stay inside sessionStorage
 
   // [rule, what it checks, the reasons that mean it failed]; the same list the server uses for the demo's rule table
   const RULES = [
@@ -36,13 +40,13 @@
 
   function fresh() {
     const now = new Date().toISOString();
-    return { name: "Guest", createdAt: now, cashCents: START_CASH_CENTS, holdings: {}, resetAt: null, trades: [], history: {} };
+    return { name: "Guest", createdAt: now, cashCents: START_CASH_CENTS, holdings: {}, resetAt: null, trades: [], history: {}, games: {} };
   }
 
   function load() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STATE_KEY));
-      if (saved && typeof saved.cashCents === "number") return saved;
+      if (saved && typeof saved.cashCents === "number") return { games: {}, ...saved };
     } catch (e) {
       // blocked or unreadable: fall through
     }
@@ -191,6 +195,105 @@
     return reply(answer.success ? 200 : 400, answer);
   }
 
+  // ---------- Scenario Mode (same as aws/lambda/backend/games.js) ----------
+
+  // The page already loads game-core.js and data/scenarios.js; tests hand them in with useGameData()
+  let gameData = null;
+  function gameLib() {
+    if (gameData) return gameData;
+    if (typeof GameCore !== "undefined" && typeof SCENARIOS !== "undefined") return { core: GameCore, scenarios: SCENARIOS };
+    return null;
+  }
+
+  // The game as the browser sees it: everything except the request bookkeeping
+  function gameReply(status, game, extra) {
+    const { recentRequests, ...visible } = game;
+    return reply(status, { success: true, ...extra, game: visible });
+  }
+
+  function parseJson(raw) {
+    if (typeof raw !== "string") return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    try {
+      const v = JSON.parse(raw);
+      return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function keepGame(state, game) {
+    state.games[game.gameId] = game;
+    const ids = Object.keys(state.games).sort((a, b) => state.games[b].updatedAt.localeCompare(state.games[a].updatedAt));
+    for (const id of ids.slice(MAX_GAMES)) delete state.games[id];
+    save(state);
+  }
+
+  function atCurrentMoment(g, body) {
+    if (g.status !== "active") return fail(409, "This scenario is over.");
+    if (body.day !== g.day) return fail(409, "The trading day has changed. Reload the game to continue.");
+    const progress = Number(body.progress);
+    if (!(progress >= 0 && progress <= 1)) return fail(400, "progress must be between 0 and 1.");
+    g.progress = Math.max(g.progress, Math.min(progress, 0.999));
+    return null;
+  }
+
+  function gameAction(core, action, body) {
+    if (action === "orders") return (s, g) => {
+      const wrong = atCurrentMoment(g, body);
+      if (wrong) return wrong;
+      if (g.log.filter((t) => t.who === "You").length >= MAX_ORDERS) return fail(400, "This game has reached its order limit.");
+      const outcome = core.placeOrder(s, g, body.side, body.symbol, Math.round(Number(body.amountCents)));
+      return outcome.error ? fail(400, outcome.error) : { trade: outcome.trade };
+    };
+    if (action === "close") return (s, g) => {
+      const wrong = atCurrentMoment(g, body);
+      if (wrong) return wrong;
+      const outcome = core.closePosition(s, g, body.symbol, body.part === 0.5 ? 0.5 : 1);
+      return outcome.error ? fail(400, outcome.error) : { trade: outcome.trade };
+    };
+    return (s, g) => {
+      if (g.status !== "active") return fail(409, "This scenario is over.");
+      if (body.day !== g.day) return fail(409, "The trading day has changed. Reload the game to continue.");
+      const until = Number.isInteger(body.untilDay) ? Math.min(body.untilDay, s.dates.length) : g.day + 1;
+      do core.closeDay(s, g); while (g.status === "active" && g.day < until);
+      return {};
+    };
+  }
+
+  function games(method, match, raw) {
+    const lib = gameLib();
+    if (!lib) return fail(500, "The game could not be saved. Please try again.");
+    const [, gameId, action] = match;
+    const state = load();
+    if (method === "POST" && !gameId) {
+      const body = parseJson(raw);
+      const s = body && lib.scenarios.find((x) => x.id === body.scenarioId);
+      if (!s) return fail(400, "Choose one of the scenarios.");
+      const now = new Date().toISOString();
+      const game = { gameId: crypto.randomUUID(), version: 1, ownerId: "guest", ownerEmail: "guest", ownerName: state.name, createdAt: now, updatedAt: now, recentRequests: [], ...lib.core.newGame(s) };
+      keepGame(state, game);
+      return gameReply(201, game);
+    }
+    if (!gameId || !UUID.test(gameId)) return fail(404, "Game not found.");
+    const stored = state.games[gameId];
+    if (method === "GET" && !action) return stored ? gameReply(200, stored) : fail(404, "Game not found.");
+    if (method !== "POST" || !action) return fail(405, "Use GET or POST on /api/games.");
+    const body = parseJson(raw);
+    if (!body) return fail(400, "A JSON request body is required.");
+    if (typeof body.requestId !== "string" || !UUID.test(body.requestId)) return fail(400, "A requestId is required.");
+    if (!stored) return fail(404, "Game not found.");
+    if (stored.recentRequests.includes(body.requestId)) return gameReply(200, stored, { duplicate: true });
+    // Work on a copy, so a refused action leaves the saved game exactly as it was (like the server's reload)
+    const game = JSON.parse(JSON.stringify(stored));
+    const outcome = gameAction(lib.core, action, body)(lib.scenarios.find((x) => x.id === game.scenarioId), game);
+    if (outcome.status) return outcome;
+    game.recentRequests = game.recentRequests.concat(body.requestId).slice(-RECENT_REQUESTS);
+    game.version += 1;
+    game.updatedAt = new Date().toISOString();
+    keepGame(state, game);
+    return gameReply(200, game, outcome);
+  }
+
   function getMe() {
     const state = load();
     const day = new Date().toISOString().slice(0, 10);
@@ -207,7 +310,9 @@
       stats: {
         trades: state.trades.filter((t) => t.status === "Accepted").length,
         rejected: state.trades.filter((t) => t.status === "Rejected").length,
-        games: 0, finishedGames: 0, stars: 0
+        games: Object.keys(state.games).length,
+        finishedGames: Object.values(state.games).filter((g) => g.status === "over").length,
+        stars: Object.values(state.games).reduce((n, g) => n + (g.result ? g.result.stars : 0), 0)
       }
     });
   }
@@ -242,7 +347,9 @@
       }
     };
     if (/^\/admin(\/|$)/.test(path)) return fail(403, "Admins only.");
-    if (/^\/games(\/|$)/.test(path)) return fail(403, NEEDS_ACCOUNT);
+    const game = path.match(GAME_ROUTE);
+    if (game) return games(method, game, raw);
+    if (/^\/games\//.test(path)) return fail(404, "Not found.");
     if (path === "/leaderboard") {
       return reply(200, query.get("board") === "portfolio" ? { success: true, board: "portfolio", entries: [] } : { success: true, scenarioId: query.get("scenario"), entries: [] });
     }
@@ -285,6 +392,6 @@
 
   globalThis.guestRespond = guestRespond;
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { guestRespond, setDelay: (ms) => { delayMs = ms; }, reset: () => { memory = null; }, PRICE_CENTS, RULES };
+    module.exports = { guestRespond, setDelay: (ms) => { delayMs = ms; }, reset: () => { memory = null; }, useGameData: (core, scenarios) => { gameData = { core, scenarios }; }, PRICE_CENTS, RULES };
   }
 })();

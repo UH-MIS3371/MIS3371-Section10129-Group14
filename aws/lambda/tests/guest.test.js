@@ -153,11 +153,11 @@ test("quotes cover every supported stock", async () => {
   assert.strictEqual(data.quotes.AAPL.priceCents, 18550);
 });
 
-test("Scenario Mode and admin need a real account; leaderboards are empty for guests", async () => {
+test("admin needs a real account; Scenario Mode answers guests (see guest-games.test.js); leaderboards are empty for guests", async () => {
   reset();
+  guest.useGameData(require("../backend/game-core"), require("../backend/scenario-data.json"));
   const game = await call("POST", "/games", { scenarioId: "x" });
-  assert.strictEqual(game.status, 403);
-  assert.match(game.data.reason, /create a free account/i);
+  assert.deepStrictEqual([game.status, game.data.reason], [400, "Choose one of the scenarios."]);
   assert.strictEqual((await call("GET", "/admin/users")).status, 403);
   assert.deepStrictEqual((await call("GET", "/leaderboard?board=portfolio")).data.entries, []);
   assert.deepStrictEqual((await call("GET", "/leaderboard?scenario=covid")).data.entries, []);

@@ -65,7 +65,7 @@ npm ci
 npm test
 ```
 
-This runs 97 tests in 9 files (as of Nov 29) with Node's built-in test runner. They use an in-memory stand-in for DynamoDB, so no AWS account is needed.
+This runs 100 tests in 10 files (as of Dec 16) with Node's built-in test runner. They use an in-memory stand-in for DynamoDB, so no AWS account is needed.
 
 ## Git Workflow
 
